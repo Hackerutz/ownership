@@ -1,27 +1,19 @@
 fn main() {
-    let s1 = String::from("Test");
-    let s2 = s1.clone();
+    let s1= String::from("Red dead redemption 2");
 
-    takes_ownership(s1);
+    let word = first_word(&s1);
 
-    let x: u32 = 32;
-
-    makes_copy(x);
-
-    println!("X is still here somewhere! {x}");
-    println!("s1 isn't though... But s2 is here! {s2}");
+    println!("word: {word}");
     
     
-
-
 }
 
-fn takes_ownership(some_string: String) {
-    println!("Hellow there, {some_string}!");
-
-}
-
-fn makes_copy(some_number: u32) {
-    println!("Hello there, {some_number}!");
-    
+fn first_word(s: &String) -> &str {
+    let bytes= s.as_bytes();
+    for (i, &item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &s[..i];
+        }
+    }
+    &s
 }
